@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+
+    
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(135deg,#667eea,#764ba2,#ff6b6b);background-size:400% 400%;animation:gradientMove 12s ease infinite;color:#fff;}
+@keyframes gradientMove{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+header{background:rgba(255,255,255,.15);backdrop-filter:blur(12px);padding:20px;text-align:center;position:sticky;top:0;}
+header h1{font-size:2.5rem}
+nav a{color:#fff;text-decoration:none;margin:0 15px;font-weight:600}
+nav a:hover{color:#ffe66d}
+section{margin:30px auto;width:90%;max-width:1100px;background:rgba(255,255,255,.12);padding:25px;border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+#welcomeBanner{text-align:center;font-size:2rem;font-weight:700;padding:30px}
+input,select,textarea,button{width:100%;padding:12px;margin:10px 0;border:none;border-radius:12px}
+button{background:linear-gradient(45deg,#ff9a9e,#fad0c4);font-weight:700;cursor:pointer}
+.gallery-img{border-radius:15px;transition:.4s}
+.gallery-img:hover{transform:scale(1.1)}
+h2,h3{color:#ffe66d;margin-bottom:15px}
+footer{text-align:center;padding:20px;background:rgba(0,0,0,.25)}
+</style>
+
+    <script src="main.js" defer></script>
+</head>
+
+<body onbeforeunload="return warningMessage()">
+    <header id="mainHeader">
+        <h1>Local Community Event Portal</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#register">Register</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <section id="home">
+        <div id="welcomeBanner">
+            Welcome to the Community Portal
+            <span style="color:red;font-weight:bold">
+                Special Offer: Free Registration Today!
+            </span>
+        </div>
+    </section>
+    <section>
+        <h2>Search Events</h2>
+        <input type="text" id="searchBox" placeholder="Search Event">
+        <select id="categoryFilter">
+            <option value="All">All</option>
+            <option value="Music">Music</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Sports">Sports</option>
+        </select>
+    </section>
+    <section id="events">
+        <h2>Upcoming Events</h2>
+        <div id="eventContainer"></div>
+    </section>
+    <section id="gallery">
+        <h2>Event Gallery</h2>
+
+        <table>
+            <tr>
+                <td>
+                    <img src="https://picsum.photos/200?1" class="gallery-img" ondblclick="enlargeImage(this)" alt="Event1">
+                </td>
+
+                <td>
+                    <img src="https://picsum.photos/200?2" class="gallery-img" ondblclick="enlargeImage(this)" alt="Event2">
+                </td>
+
+                <td>
+                    <img src="https://picsum.photos/200?3" class="gallery-img" ondblclick="enlargeImage(this)" alt="Event3">
+                </td>
+            </tr>
+
+            <caption>Community Events Gallery</caption>
+        </table>
+    </section>
+    <section id="register">
+        <h2>Event Registration</h2>
+
+        <form id="eventForm">
+
+            <input type="text" name="name" placeholder="Enter Name" autofocus required>
+
+            <input type="email" name="email" placeholder="Enter Email" required>
+
+            <input type="date" name="date" required>
+
+            <input type="text" id="phone" placeholder="Phone Number" onblur="validatePhone()">
+
+            <select name="eventType" id="eventType" onchange="showFee()">
+
+                <option value="">Choose Event</option>
+                <option value="Music">Music</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Sports">Sports</option>
+
+            </select>
+
+            <p id="fee"></p>
+
+            <textarea id="feedback" placeholder="Message" onkeydown="countCharacters()"></textarea>
+
+            <p id="charCount">0 Characters</p>
+
+            <button type="submit" onclick="showConfirmation()">
+                Register
+            </button>
+
+            <output id="output"></output>
+
+        </form>
+    </section>
+    <section>
+        <h2>Promo Video</h2>
+
+        <video width="400" controls oncanplay="videoReady()">
+
+            <source
+                src="https://www.w3schools.com/html/mov_bbb.mp4"
+                type="video/mp4">
+
+        </video>
+
+        <p id="videoMsg"></p>
+    </section>
+    <section>
+        <button onclick="findLocation()">
+            Find Nearby Events
+        </button>
+
+        <p id="location"></p>
+    </section>
+
+    <footer id="contact">
+        <h3>Contact Us</h3>
+        <p>Email: local@gmail.com</p>
+    </footer>
+</body>
+
+</html>
